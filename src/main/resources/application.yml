@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: class3
+  # Carrega variaveis sensiveis do .env (nao versionado). optional: nao falha se ausente.
+  config:
+    import: "optional:file:.env[.properties]"
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-stacktrace: never   # nao vaza stack trace nas respostas de erro
+
+# Actuator: expoe APENAS /health (sem env, beans, mappings, heapdump, etc.)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# Nome do bucket vem do .env (AWS_S3_BUCKET) — nunca hardcoded nem versionado
+aws:
+  s3:
+    bucket: ${AWS_S3_BUCKET}
